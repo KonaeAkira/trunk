@@ -19,9 +19,9 @@ Once installed, you should have the following tools available on your command li
 ## WebAssembly target
 
 By default, the Rust installation will only install the target for your current machine. However, in this case, we want
-to cross-compile to WebAssembly. Therefore, it is required to install the target `wasm32-unknown-unknown`. Assuming
+to cross-compile to WebAssembly. Therefore, it is required to install the target `wasm64-unknown-unknown`. Assuming
 you have installed Rust using the standard process and can use `rustup`, you can add the target using:
 
 ```shell
-rustup target add wasm32-unknown-unknown
+rustup target add wasm64-unknown-unknown
 ```

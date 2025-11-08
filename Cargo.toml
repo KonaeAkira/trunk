@@ -127,3 +127,6 @@ update_check = ["crates_io_api"]
 
 # enable vendoring on crates supporting that
 vendored = ["openssl?/vendored"]
+
+[patch.crates-io]
+wasm-bindgen = { path = "../wasm-bindgen" }

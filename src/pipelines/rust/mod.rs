@@ -403,7 +403,7 @@ impl RustApp {
         // Spawn the cargo build process.
         let mut args = vec![
             "build",
-            "--target=wasm32-unknown-unknown",
+            "--target=wasm64-unknown-unknown",
             "--manifest-path",
             &self.manifest.manifest_path,
         ];

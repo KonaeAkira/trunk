@@ -3,13 +3,13 @@ use std::time::Duration;
 use wasm_thread as thread;
 
 fn main() {
-    #[cfg(target_arch = "wasm32")]
+    #[cfg(target_arch = "wasm64")]
     {
         console_log::init().unwrap();
         console_error_panic_hook::set_once();
     }
 
-    #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(not(target_arch = "wasm64"))]
     env_logger::init_from_env(env_logger::Env::default().filter_or(env_logger::DEFAULT_FILTER_ENV, "info"));
 
     log::info!("Available parallelism: {:?}", thread::available_parallelism());
@@ -70,7 +70,7 @@ fn main() {
 
     // Wait for all threads, otherwise program exits before threads finish execution.
     // We can't do blocking join on wasm main thread though, but the browser window will continue running.
-    #[cfg(not(target_arch = "wasm32"))]
+    #[cfg(not(target_arch = "wasm64"))]
     for handle in threads {
         handle.join().unwrap();
     }

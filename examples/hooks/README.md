@@ -17,7 +17,7 @@ execution.
 
 You can also use a simple [`build.rs` build script](https://doc.rust-lang.org/cargo/reference/build-scripts.html). This
 will be executed during the build of the main WASM application. It will be run on the host system though (not using
-`wasm32-unknown-unknown`).
+`wasm64-unknown-unknown`).
 
 It does not have access to the Trunk env-vars, but does have access to all kind of `cargo` information, like the
 features enabled during compilation. If you run this example with `trunk --features a`, you will see a different output

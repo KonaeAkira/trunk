@@ -94,13 +94,12 @@ jobs:
         run: |
           cargo check-all-features
 
-
   test:
     needs: check # Ensure check is run first.
     strategy:
       fail-fast: false
       matrix:
-        os: [ ubuntu-22.04, macos-14, windows-2022 ]
+        os: [ubuntu-22.04, macos-14, windows-2022]
         include:
           - os: ubuntu-22.04
             binPath: target/debug/trunk
@@ -163,7 +162,7 @@ jobs:
       fail-fast: false
       max-parallel: 32
       matrix:
-        os: [ ubuntu-22.04, macos-14, windows-2022 ]
+        os: [ubuntu-22.04, macos-14, windows-2022]
         example:
           - cargo-manifest
           - cdylib
@@ -196,7 +195,7 @@ jobs:
 
       - name: Setup | Rust
         run: |
-          rustup toolchain install stable --target wasm32-unknown-unknown
+          rustup toolchain install stable --target wasm64-unknown-unknown
           rustup default stable
 
       - name: Setup | Download CLI
@@ -216,14 +215,14 @@ jobs:
             ~/.cargo/registry/cache/
             ~/.cargo/git/db/
             examples/${{ matrix.example }}/target
-          key: wasm32-example-${{ matrix.example }}-${{ matrix.os }}-${{ hashFiles('**/Cargo.lock') }}
+          key: wasm64-example-${{ matrix.example }}-${{ matrix.os }}-${{ hashFiles('**/Cargo.lock') }}
 
       - name: Build | Examples | ${{ matrix.example }} on ${{ matrix.os }}
         shell: bash
         env:
           # for the CI we need to disable those checks, as we may run with a pre-release version, which would force us to
           # replace all version requirements with pre-release requirements for this version.
-          TRUNK_REQUIRED_VERSION: '*'
+          TRUNK_REQUIRED_VERSION: "*"
         run: |
           $GITHUB_WORKSPACE/trunk --config=examples/${{ matrix.example }} build
 

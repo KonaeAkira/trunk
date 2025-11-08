@@ -4,7 +4,7 @@ Trunk ships with a set of CLI commands to help you in your development workflows
 
 ## build
 
-`trunk build` runs a cargo build targeting the wasm32 instruction set, runs `wasm-bindgen` on the built WASM, and spawns
+`trunk build` runs a cargo build targeting the wasm64 instruction set, runs `wasm-bindgen` on the built WASM, and spawns
 asset build pipelines for any assets defined in the target `index.html`.
 
 Trunk leverages Rust's powerful concurrency primitives for maximum build speeds & throughput.
@@ -29,4 +29,4 @@ as changes are detected.
 ## tools show
 
 `trunk tools show` prints out information about tools required by trunk and the project. It shows which tools are
-expected and which are found. 
+expected and which are found.
